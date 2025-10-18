@@ -9,10 +9,13 @@ namespace Figuras
     public partial class Form1 : Form
     {
         Figura[] figuras;
+        Random rnd; // generador aleatorio
 
         public Form1()
         {
             InitializeComponent();
+            rnd = new Random(); // inicializamos el generador
+
             figuras = new Figura[3] 
             {
                 new Circulo(60),
@@ -22,13 +25,30 @@ namespace Figuras
 
         }
 
+        private Color ColorAleatorio()
+        {
+            int r = rnd.Next(0, 256);
+            int g = rnd.Next(0, 256);
+            int b = rnd.Next(0, 256);
+
+            // Evitar colores muy claros (casi blancos)
+            if (r > 200 && g > 200 && b > 200)
+       {
+            r -= 50;
+            g -= 50;
+            b -= 50;
+       }
+
+       return Color.FromArgb(r, g, b);
+       }
+
         private void button1_Click(object sender, EventArgs e)
         {
             Graphics gr = pictureBox1.CreateGraphics();
-            Color[] colores = {Color.Violet, Color.Green, Color.Blue};
-
+            
             for (int i = 0; i < figuras.Length; i++) {
-               using (Pen pen = new Pen(colores[i])) {
+               Color color = ColorAleatorio();
+               using (Pen pen = new Pen(color,3)) {
             figuras[i].Dibujar(pen, gr, i * 100, 50);
         }
     }
