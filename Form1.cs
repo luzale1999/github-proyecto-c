@@ -25,11 +25,13 @@ namespace Figuras
         private void button1_Click(object sender, EventArgs e)
         {
             Graphics gr = pictureBox1.CreateGraphics();
-            Pen pen = new Pen(Color.Red);
-            for (int i = 0; i < figuras.Length; i++)
-            {
-                figuras[i].Dibujar(pen,gr,i * 100, 50);
-            }
+            Color[] colores = {Color.Violet, Color.Green, Color.Blue};
+
+            for (int i = 0; i < figuras.Length; i++) {
+               using (Pen pen = new Pen(colores[i])) {
+            figuras[i].Dibujar(pen, gr, i * 100, 50);
+        }
+    }
 
         }
     }
