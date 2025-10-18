@@ -7,3 +7,5 @@ C:\Users\tani\Desktop\clase.xx.03.11.2017\ExMetodosVirtuales\obj\x86\Debug\ExMet
 C:\Users\tani\Desktop\clase.xx.03.11.2017\ExMetodosVirtuales\obj\x86\Debug\ExMetodosVirtuales.csproj.GenerateResource.Cache
 C:\Users\tani\Desktop\clase.xx.03.11.2017\ExMetodosVirtuales\obj\x86\Debug\ExMetodosVirtuales.exe
 C:\Users\tani\Desktop\clase.xx.03.11.2017\ExMetodosVirtuales\obj\x86\Debug\ExMetodosVirtuales.pdb
+\\wsl.localhost\Ubuntu-20.04\home\luzq30\ExMetodosVirtuales\obj\x86\Debug\ExMetodosVirtuales.exe
+\\wsl.localhost\Ubuntu-20.04\home\luzq30\ExMetodosVirtuales\obj\x86\Debug\ExMetodosVirtuales.pdb
