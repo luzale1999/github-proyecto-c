@@ -45,11 +45,12 @@ namespace Figuras
         private void button1_Click(object sender, EventArgs e)
         {
             Graphics gr = pictureBox1.CreateGraphics();
+            int[] factores = { 1, 2, 3 }; // factores de crecimiento
             
             for (int i = 0; i < figuras.Length; i++) {
                Color color = ColorAleatorio();
                using (Pen pen = new Pen(color,3)) {
-            figuras[i].Dibujar(pen, gr, i * 100, 50);
+            figuras[i].Dibujar(pen, gr, i * 100, 50,factores[i]);
         }
     }
 
