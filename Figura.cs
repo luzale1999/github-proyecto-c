@@ -62,4 +62,57 @@ namespace Figuras
             graphics.DrawEllipse(pen,x,y, radio*factor, radio*factor);
         }
     }
+
+    public class TrianguloIsosceles : Figura
+    {
+        protected int baseTri;
+        protected int alturaTri;
+        
+        // Constructor
+        public TrianguloIsosceles(int baseTri, int alturaTri) 
+        {
+            this.baseTri = baseTri;
+            this.alturaTri = alturaTri;
+           
+        }
+
+        public override void Dibujar(Pen pen, Graphics graphics, int x, int y, int factor)
+        {
+            PointF[] points = new PointF[3]
+            { 
+                new PointF(x, y + alturaTri * factor),                     // vértice inferior izquierdo
+                new PointF(x + baseTri * factor, y + alturaTri * factor), // vértice inferior derecho
+                new PointF(x + (baseTri * factor) / 2f, y)                 // vértice superior 
+            };
+            // DrawPolygon dibuja un poligono dado un conjunto de puntos y un lapiz
+            graphics.DrawPolygon(pen, points);
+        }
+    }
+
+    public class TrianguloEquilatero : Figura
+    {
+        protected int lado;
+
+        public TrianguloEquilatero(int lado)
+        {
+            this.lado = lado;
+        }
+
+        public override void Dibujar(Pen pen, Graphics graphics, int x, int y, int factor)
+        {
+            // Altura del triángulo equilátero
+           float altura = (float)(lado * Math.Sqrt(3) / 2 * factor);
+
+            PointF[] points = new PointF[3]
+            {
+                new PointF(x, y + altura ),                 // vértice inferior izquierdo
+                new PointF(x + lado * factor, y + altura), // vértice inferior derecho
+                new PointF(x + (lado * factor) / 2f, y)                     // vértice superior
+            };
+
+            // Dibujar el triángulo
+            graphics.DrawPolygon(pen, points);
+        }
+    }
+
 }

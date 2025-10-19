@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Figuras;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -16,11 +17,13 @@ namespace Figuras
             InitializeComponent();
             rnd = new Random(); // inicializamos el generador
 
-            figuras = new Figura[3] 
+            figuras = new Figura[5] 
             {
                 new Circulo(60),
                 new Rectangulo(30,50),
                 new Cuadrado(45),
+                new TrianguloIsosceles(60,40),
+                new TrianguloEquilatero(60)
             };
 
         }
@@ -45,12 +48,12 @@ namespace Figuras
         private void button1_Click(object sender, EventArgs e)
         {
             Graphics gr = pictureBox1.CreateGraphics();
-            int[] factores = { 1, 2, 3 }; // factores de crecimiento
+            int[] factores = { 1, 1, 1, 1, 1}; // factores de crecimiento
             
             for (int i = 0; i < figuras.Length; i++) {
                Color color = ColorAleatorio();
                using (Pen pen = new Pen(color,3)) {
-            figuras[i].Dibujar(pen, gr, i * 100, 50,factores[i]);
+            figuras[i].Dibujar(pen, gr, i * 80, 50,factores[i]);
         }
     }
 
